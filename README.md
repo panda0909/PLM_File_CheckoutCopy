@@ -29,6 +29,6 @@ Aras PLM 測試簽出、檔案複製、檔案複製到遠端。這是 2017 年�
 
 - 方案檔裡只有 `PLM_FileCopy` 一個專案。資料夾中的 `TLTC_MES` 只有一個空類別，`TLTC_Method` 是把 Aras Method 程式碼存成 XML 檔的類別（路徑讀自 Aras 的 `Variable` 表），兩者都沒有被主程式使用。（待作者補充：這兩個專案是否保留）
 - `PLM_FileCopy.csproj` 參照的 `IOM.dll`、`bwERPAppLayer.dll`、`bwLangResources.dll` 指向 `TLTC_MES/bin/Debug/`（這些 DLL 已一併提交），刪除該資料夾會導致無法建置；`TLTC_Method.csproj` 的 `IOM.dll` 參照則寫死為某台電腦的 `C:\Users\...` 絕對路徑，換電腦要改。
-- 畫面上的各欄位（PLM 網址、資料庫、帳號密碼、網域帳號密碼、本機與網路路徑）在 `FileCoy.Designer.cs` 裡有寫死的預設值，`FileCoy.cs` 的 `btnCopyNetAD_Click` 也有一行註解掉的登入呼叫帶著帳密，使用或公開前要清掉這些值。
+- 畫面上的 PLM 網址、帳號密碼、網域帳號密碼、本機與網路路徑預設是空的，執行時自己填。`app.config` 裡的伺服器位址與密碼已換成 `<內部IP>`、`<密碼>` 這類佔位字，要用時改成自己的環境。
 - 登入失敗時程式不會顯示任何訊息；未登入就按 checkout 會因為 `inn` 為空而發生例外。
 - 專案裡一併提交了 `bin/`、`obj/`、`.suo` 與壓縮檔（`.rar`），其中包含 Aras 等第三方的 DLL。（待作者補充：這些第三方 DLL 是否可以公開散布）
